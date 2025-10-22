@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Smart Collection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .status.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .verification-section {
+            display: none;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .verification-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px solid #667eea;
+        }
+
+        .verification-code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .countdown {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .links a:hover {
+            color: #764ba2;
+        }
+
+        .offline-notice {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .email-template {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+        }
+
+        .email-template h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .email-template textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 User Registration</h1>
+            <p>Create your account with email verification</p>
+        </div>
+
+        <div class="offline-notice">
+            <strong>📧 Offline Mode:</strong> Your system environment has issues. This version works completely offline!
+        </div>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required minlength="6">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+            </div>
+            
+            <button type="submit" class="btn" id="registerBtn">
+                📝 Register Account
+            </button>
+        </form>
+
+        <div id="verificationSection" class="verification-section">
+            <h3>🔐 Email Verification</h3>
+            <p>A verification code has been generated for <strong id="displayEmail"></strong></p>
+            
+            <div class="code-display">
+                <div class="verification-code" id="codeDisplay">------</div>
+            </div>
+            
+            <div class="countdown">
+                Code expires in: <span id="countdownTimer">10:00</span>
+            </div>
+
+            <div class="email-template">
+                <h4>📧 Email Template (Copy and send manually)</h4>
+                <textarea id="emailTemplate" readonly></textarea>
+                <button class="copy-btn" onclick="copyEmailTemplate()">📋 Copy Email Template</button>
+            </div>
+            
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="verificationCode">Verification Code</label>
+                    <input type="text" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-secondary" id="verifyBtn">
+                    ✅ Verify Email
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 15px;">
+                <button type="button" class="btn btn-secondary" id="resendBtn" style="width: auto; padding: 10px 20px;">
+                    🔄 Generate New Code
+                </button>
+            </div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="links">
+            <a href="login.html">🔐 Already have an account? Login</a>
+            <a href="login.html">🏠 Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        let currentEmail = '';
+        let currentCode = '';
+        let countdownTimer;
+        let timeLeft = 600; // 10 minutes in seconds
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+            document.getElementById('verificationForm').addEventListener('submit', handleVerification);
+            document.getElementById('resendBtn').addEventListener('click', handleResend);
+            document.getElementById('verificationCode').addEventListener('input', formatVerificationCode);
+        });
+
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const registerBtn = document.getElementById('registerBtn');
+
+            // Validation
+            if (!email || !password) {
+                showStatus('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showStatus('Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showStatus('Passwords do not match', 'error');
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.textContent = '⏳ Generating verification code...';
+            showStatus('🔄 Generating verification code...', 'info');
+
+            // Generate verification code
+            setTimeout(() => {
+                currentCode = Math.floor(100000 + Math.random() * 900000);
+                currentEmail = email;
+                
+                showStatus('✅ Verification code generated successfully!', 'success');
+                showVerificationSection(email, currentCode);
+                startCountdown();
+                
+                registerBtn.disabled = false;
+                registerBtn.textContent = '📝 Register Account';
+            }, 1000);
+        }
+
+        function handleVerification(e) {
+            e.preventDefault();
+            
+            const verificationCode = document.getElementById('verificationCode').value.trim();
+            const verifyBtn = document.getElementById('verifyBtn');
+
+            if (!verificationCode || verificationCode.length !== 6) {
+                showStatus('Please enter a 6-digit verification code', 'error');
+                return;
+            }
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = '⏳ Verifying...';
+            showStatus('🔄 Verifying your code...', 'info');
+
+            // Simulate verification
+            setTimeout(() => {
+                if (String(verificationCode) === String(currentCode)) {
+                    showStatus('🎉 Registration completed successfully! You can now login.', 'success');
+                    clearInterval(countdownTimer);
+                    document.getElementById('verificationSection').style.display = 'none';
+                    document.getElementById('registrationForm').style.display = 'none';
+                    
+                    // Store user data in localStorage
+                    const userData = {
+                        email: currentEmail,
+                        registeredAt: new Date().toISOString(),
+                        verified: true
+                    };
+                    localStorage.setItem('user_' + currentEmail, JSON.stringify(userData));
+                    
+                    // Redirect to login page after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                } else {
+                    showStatus('❌ Invalid verification code. Please try again.', 'error');
+                }
+                
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = '✅ Verify Email';
+            }, 1000);
+        }
+
+        function handleResend() {
+            if (!currentEmail) {
+                showStatus('Please complete registration first', 'error');
+                return;
+            }
+
+            // Reset countdown and generate new code
+            clearInterval(countdownTimer);
+            timeLeft = 600;
+            
+            const resendBtn = document.getElementById('resendBtn');
+            resendBtn.disabled = true;
+            resendBtn.textContent = '⏳ Generating...';
+            
+            setTimeout(() => {
+                currentCode = Math.floor(100000 + Math.random() * 900000);
+                document.getElementById('codeDisplay').textContent = currentCode;
+                updateEmailTemplate();
+                showStatus('✅ New verification code generated!', 'success');
+                startCountdown();
+                
+                resendBtn.disabled = false;
+                resendBtn.textContent = '🔄 Generate New Code';
+            }, 1000);
+        }
+
+        function showVerificationSection(email, code) {
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('codeDisplay').textContent = code;
+            document.getElementById('verificationSection').style.display = 'block';
+            document.getElementById('registrationForm').style.display = 'none';
+            updateEmailTemplate();
+        }
+
+        function updateEmailTemplate() {
+            const template = `Subject: Email Verification Code
+
+Dear User,
+
+Your verification code for Smart Collection System is:
+
+${currentCode}
+
+This code will expire in 10 minutes.
+
+Please enter this code on the website to complete your registration.
+
+Best regards,
+Smart Collection System
+
+---
+This is an automated message. Please do not reply.`;
+            
+            document.getElementById('emailTemplate').value = template;
+        }
+
+        function copyEmailTemplate() {
+            const template = document.getElementById('emailTemplate');
+            template.select();
+            template.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                document.execCommand('copy');
+                showStatus('📋 Email template copied to clipboard!', 'success');
+            } catch (err) {
+                showStatus('❌ Failed to copy. Please select and copy manually.', 'error');
+            }
+        }
+
+        function startCountdown() {
+            clearInterval(countdownTimer);
+            const countdownDisplay = document.getElementById('countdownTimer');
+            countdownDisplay.textContent = formatTime(timeLeft);
+
+            countdownTimer = setInterval(() => {
+                timeLeft--;
+                countdownDisplay.textContent = formatTime(timeLeft);
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownTimer);
+                    showStatus('Verification code has expired. Please generate a new one.', 'error');
+                    document.getElementById('verificationSection').style.display = 'none';
+                    document.getElementById('registrationForm').style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type} show`;
+            
+            setTimeout(() => {
+                statusDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function formatVerificationCode(event) {
+            let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
+            event.target.value = input;
+        }
+    </script>
+</body>
+</html>

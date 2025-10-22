@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Smart Collection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .user-email {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .welcome-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .welcome-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .action-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .action-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .action-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+
+        .btn-warning:hover {
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .recent-activity {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .recent-activity h3 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .activity-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .footer p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .user-info {
+                position: static;
+                justify-content: center;
+                margin-top: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 User Dashboard</h1>
+            <p>Welcome to Smart Collection System</p>
+            
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div class="user-name" id="userName">User</div>
+                    <div class="user-email" id="userEmail">user@example.com</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>🎉 Welcome Back!</h2>
+                <p>You have successfully logged into the system. Here you can manage your account, view system features, send verification codes, and more. The system supports multiple email services including Resend (3000 free emails per month), EmailJS, Formspree, and more.</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📧</div>
+                    <div class="stat-number" id="emailCount">0</div>
+                    <div class="stat-label">Emails Sent</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" id="userCount">1</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🔐</div>
+                    <div class="stat-number" id="verificationCount">0</div>
+                    <div class="stat-label">Verifications</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number" id="successRate">100%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="action-icon">📧</div>
+                    <div class="action-title">Send Verification Code</div>
+                    <div class="action-description">Send verification codes using Resend, EmailJS, or other free email services to user emails</div>
+                    <a href="email-verification.html" class="btn">📧 Send Code</a>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">🔐</div>
+                    <div class="action-title">Verify Code</div>
+                    <div class="action-description">Verify user-entered verification codes with 6-digit codes and 10-minute validity</div>
+                    <a href="verify-code.html" class="btn btn-success">🔐 Verify Code</a>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">⚙️</div>
+                    <div class="action-title">Email Service Config</div>
+                    <div class="action-description">Configure Resend, EmailJS, Formspree and other email services for automatic sending</div>
+                    <a href="resend-config.html" class="btn btn-warning">⚙️ Configure</a>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-icon">🧪</div>
+                    <div class="action-title">Test Demo</div>
+                    <div class="action-description">Test various email service sending functions and view sending results and status</div>
+                    <a href="free-email-demo.html" class="btn btn-secondary">🧪 Test Demo</a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3>📋 Recent Activity</h3>
+                <div id="activityList">
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Account Registration Successful</div>
+                            <div class="activity-time" id="registerTime">Just now</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">🔐</div>
+                        <div class="activity-content">
+                            <div class="activity-title">System Login</div>
+                            <div class="activity-time" id="loginTime">Just now</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Smart Collection System</strong> - Email Verification Solution</p>
+            <p>Completely Free | Open Source | Easy Integration | Secure & Reliable</p>
+            <div style="margin-top: 20px;">
+                <a href="login.html" class="btn btn-secondary">🏠 Back to Home</a>
+                <a href="register-new.html" class="btn">📝 Register New User</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserInfo();
+            loadStatistics();
+            updateActivityTimes();
+        });
+
+        // Load user information
+        function loadUserInfo() {
+            try {
+                // Get user info from login state
+                const loginState = localStorage.getItem('loginState') || sessionStorage.getItem('loginState');
+                if (loginState) {
+                    const parsedState = JSON.parse(loginState);
+                    
+                    // Get detailed info from user data
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const user = users.find(u => u.id === parsedState.userId);
+                    
+                    if (user) {
+                        document.getElementById('userName').textContent = user.email.split('@')[0];
+                        document.getElementById('userEmail').textContent = user.email;
+                    }
+                } else {
+                    // Not logged in, redirect to login page
+                    window.location.href = 'login-en.html';
+                }
+            } catch (error) {
+                console.error('Failed to load user info:', error);
+                window.location.href = 'login-en.html';
+            }
+        }
+
+        // Load statistics
+        function loadStatistics() {
+            try {
+                // Get user data
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                document.getElementById('userCount').textContent = users.length;
+                
+                // Get email sending statistics
+                const emailStats = JSON.parse(localStorage.getItem('emailStats') || '{"sent": 0, "verified": 0}');
+                document.getElementById('emailCount').textContent = emailStats.sent;
+                document.getElementById('verificationCount').textContent = emailStats.verified;
+                
+                // Calculate success rate
+                const successRate = emailStats.sent > 0 ? Math.round((emailStats.verified / emailStats.sent) * 100) : 100;
+                document.getElementById('successRate').textContent = successRate + '%';
+                
+            } catch (error) {
+                console.error('Failed to load statistics:', error);
+            }
+        }
+
+        // Update activity times
+        function updateActivityTimes() {
+            const now = new Date();
+            
+            // Update registration time
+            const registerTime = document.getElementById('registerTime');
+            if (registerTime) {
+                registerTime.textContent = formatTime(now);
+            }
+            
+            // Update login time
+            const loginTime = document.getElementById('loginTime');
+            if (loginTime) {
+                loginTime.textContent = formatTime(now);
+            }
+        }
+
+        // Format time
+        function formatTime(date) {
+            const now = new Date();
+            const diff = now - date;
+            const minutes = Math.floor(diff / (1000 * 60));
+            
+            if (minutes < 1) {
+                return 'Just now';
+            } else if (minutes < 60) {
+                return minutes + ' minutes ago';
+            } else {
+                const hours = Math.floor(minutes / 60);
+                if (hours < 24) {
+                    return hours + ' hours ago';
+                } else {
+                    const days = Math.floor(hours / 24);
+                    return days + ' days ago';
+                }
+            }
+        }
+
+        // Logout
+        function logout() {
+            // Clear login state
+            localStorage.removeItem('loginState');
+            sessionStorage.removeItem('loginState');
+            
+            // Redirect to login page
+            window.location.href = 'login-en.html';
+        }
+
+        // Update statistics periodically
+        setInterval(loadStatistics, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>

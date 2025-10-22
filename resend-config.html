@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resend 邮件服务配置 - Smart Collection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .step {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+
+        .highlight strong {
+            color: #856404;
+        }
+
+        .warning {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+        }
+
+        .warning strong {
+            color: #721c24;
+        }
+
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+
+        .success strong {
+            color: #155724;
+        }
+
+        .test-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .test-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .footer p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 Resend 邮件服务配置</h1>
+            <p>配置 Resend 实现自动发送验证码邮件</p>
+        </div>
+
+        <div class="content">
+            <!-- 服务介绍 -->
+            <div class="step">
+                <h3>🚀 Resend 服务介绍</h3>
+                <div class="highlight">
+                    <strong>💡 Resend 优势：</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>每月3000封免费邮件</strong> - 比EmailJS多15倍</li>
+                        <li><strong>专业邮件服务</strong> - 专为开发者设计</li>
+                        <li><strong>高送达率</strong> - 优化的邮件基础设施</li>
+                        <li><strong>简单配置</strong> - 只需API Key即可使用</li>
+                        <li><strong>支持自定义域名</strong> - 提升邮件可信度</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 配置步骤 -->
+            <div class="step">
+                <h3><span class="step-number">1</span> 注册 Resend 账号</h3>
+                <p>访问 <a href="https://resend.com" target="_blank" class="btn">Resend官网</a> 注册免费账号</p>
+                <div class="warning">
+                    <strong>⚠️ 注意：</strong> 注册时需要验证邮箱，请使用真实邮箱地址。
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span> 获取 API Key</h3>
+                <p>登录 Resend 控制台，在 "API Keys" 页面创建新的 API Key：</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>点击 "Create API Key"</li>
+                    <li>输入 Key 名称（如：verification-emails）</li>
+                    <li>选择权限（建议选择 "Send" 权限）</li>
+                    <li>复制生成的 API Key</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span> 配置发送邮箱</h3>
+                <p>在 "Domains" 页面添加你的域名，或者使用 Resend 提供的测试邮箱：</p>
+                <div class="code-block">
+# 使用 Resend 测试邮箱（无需域名验证）
+from: "onboarding@resend.dev"
+
+# 或使用你自己的域名邮箱
+from: "noreply@yourdomain.com"
+                </div>
+                <div class="warning">
+                    <strong>⚠️ 注意：</strong> 使用自己的域名需要验证域名所有权。
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span> 配置系统</h3>
+                <p>在下面的表单中输入你的配置信息：</p>
+                
+                <form id="resendConfigForm">
+                    <div class="form-group">
+                        <label for="apiKey">API Key</label>
+                        <input type="text" id="apiKey" placeholder="请输入你的 Resend API Key" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fromEmail">发送邮箱</label>
+                        <input type="email" id="fromEmail" placeholder="onboarding@resend.dev" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">💾 保存配置</button>
+                </form>
+                
+                <div id="configStatus" class="status"></div>
+            </div>
+
+            <!-- 测试功能 -->
+            <div class="test-section">
+                <h3>🧪 测试 Resend 配置</h3>
+                <p>配置完成后，可以测试发送功能：</p>
+                
+                <form id="testForm">
+                    <div class="form-group">
+                        <label for="testEmail">测试邮箱</label>
+                        <input type="email" id="testEmail" placeholder="请输入测试邮箱地址" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">📧 发送测试邮件</button>
+                </form>
+                
+                <div id="testStatus" class="status"></div>
+            </div>
+
+            <!-- 代码配置 -->
+            <div class="step">
+                <h3><span class="step-number">5</span> 代码配置</h3>
+                <p>配置会自动保存到浏览器本地存储，你也可以手动在代码中配置：</p>
+                
+                <div class="code-block">
+// 在 free-email-verification.js 中配置
+this.emailServices = {
+    resend: {
+        apiKey: 'YOUR_RESEND_API_KEY',        // 你的 Resend API Key
+        fromEmail: 'onboarding@resend.dev',   // 发送邮箱
+        enabled: true                          // 启用 Resend
+    }
+};
+                </div>
+            </div>
+
+            <!-- 使用说明 -->
+            <div class="step">
+                <h3>📖 使用说明</h3>
+                <div class="success">
+                    <strong>✅ 配置完成后：</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>系统会优先使用 Resend 发送验证码</li>
+                        <li>如果 Resend 失败，会自动降级到其他服务</li>
+                        <li>每月可以发送 3000 封免费邮件</li>
+                        <li>支持 HTML 和纯文本格式</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 故障排除 -->
+            <div class="step">
+                <h3>🐛 故障排除</h3>
+                <div class="warning">
+                    <strong>常见问题：</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>API Key 无效：</strong> 检查 API Key 是否正确复制</li>
+                        <li><strong>发送失败：</strong> 检查发送邮箱是否已验证</li>
+                        <li><strong>邮件被拦截：</strong> 检查垃圾邮件文件夹</li>
+                        <li><strong>配额超限：</strong> 检查每月发送量是否超限</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Smart Collection System</strong> - Resend 邮件服务配置</p>
+            <p>每月3000封免费邮件 | 专业邮件服务 | 高送达率</p>
+            <div style="margin-top: 20px;">
+                <a href="login.html" class="btn btn-secondary">🏠 返回主页</a>
+                <a href="email-verification.html" class="btn">📧 发送验证码</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="free-email-verification.js"></script>
+    <script>
+        const emailSender = new FreeEmailVerificationSender();
+
+        // 页面加载时加载已保存的配置
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedConfig();
+        });
+
+        // 加载已保存的配置
+        function loadSavedConfig() {
+            try {
+                const config = localStorage.getItem('resend_config');
+                if (config) {
+                    const parsedConfig = JSON.parse(config);
+                    document.getElementById('apiKey').value = parsedConfig.apiKey || '';
+                    document.getElementById('fromEmail').value = parsedConfig.fromEmail || '';
+                    
+                    if (parsedConfig.apiKey && parsedConfig.apiKey !== 'YOUR_RESEND_API_KEY') {
+                        showStatus('✅ 已加载保存的配置', 'success', 'configStatus');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading config:', error);
+            }
+        }
+
+        // 配置表单提交
+        document.getElementById('resendConfigForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const fromEmail = document.getElementById('fromEmail').value.trim();
+            
+            if (!apiKey || !fromEmail) {
+                showStatus('❌ 请填写所有必填字段', 'error', 'configStatus');
+                return;
+            }
+            
+            // 保存配置
+            const config = {
+                apiKey: apiKey,
+                fromEmail: fromEmail,
+                enabled: true
+            };
+            
+            localStorage.setItem('resend_config', JSON.stringify(config));
+            
+            // 更新系统配置
+            emailSender.emailServices.resend.apiKey = apiKey;
+            emailSender.emailServices.resend.fromEmail = fromEmail;
+            emailSender.emailServices.resend.enabled = true;
+            
+            showStatus('✅ 配置已保存！现在可以使用 Resend 发送邮件了', 'success', 'configStatus');
+        });
+
+        // 测试表单提交
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const testEmail = document.getElementById('testEmail').value.trim();
+            const testBtn = e.target.querySelector('button');
+            
+            if (!testEmail) {
+                showStatus('❌ 请输入测试邮箱地址', 'error', 'testStatus');
+                return;
+            }
+            
+            // 检查是否已配置
+            const config = localStorage.getItem('resend_config');
+            if (!config) {
+                showStatus('❌ 请先配置 Resend API Key', 'error', 'testStatus');
+                return;
+            }
+            
+            // 禁用按钮
+            testBtn.disabled = true;
+            testBtn.textContent = '⏳ 发送中...';
+            
+            showStatus('🔄 正在发送测试邮件...', 'info', 'testStatus');
+            
+            try {
+                // 生成测试验证码
+                const verificationCode = emailSender.generateVerificationCode();
+                
+                // 尝试发送
+                const result = await emailSender.sendWithResend(testEmail, verificationCode);
+                
+                if (result.success) {
+                    showStatus(`✅ 测试邮件发送成功！验证码：${verificationCode}`, 'success', 'testStatus');
+                } else {
+                    showStatus(`❌ 发送失败：${result.error}`, 'error', 'testStatus');
+                }
+                
+            } catch (error) {
+                showStatus(`❌ 发送失败：${error.message}`, 'error', 'testStatus');
+            }
+            
+            // 恢复按钮
+            testBtn.disabled = false;
+            testBtn.textContent = '📧 发送测试邮件';
+        });
+
+        // 显示状态信息
+        function showStatus(message, type, elementId) {
+            const statusDiv = document.getElementById(elementId);
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type} show`;
+            
+            // 3秒后自动隐藏成功和警告消息
+            if (type === 'success' || type === 'warning') {
+                setTimeout(() => {
+                    statusDiv.classList.remove('show');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>

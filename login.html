@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - Smart Collection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            border-color: #dee2e6;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 User Login</h1>
+            <p>Login to your account to continue using the system</p>
+                </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+            </div>
+            
+                <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+            <div class="remember-forgot">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password" onclick="showForgotPassword()">Forgot password?</a>
+                </div>
+                
+            <button type="submit" class="btn btn-primary" id="loginBtn">
+                🔐 Login
+            </button>
+            </form>
+            
+        <div id="status" class="status"></div>
+
+        <div class="links">
+            <a href="register-resend.html">📝 Register New Account</a>
+            <a href="login.html">🏠 Back to Home</a>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form submit
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Check for remembered login info
+            loadRememberedLogin();
+        });
+
+        // Handle login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Validate input
+            if (!email || !password) {
+                showStatus('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Disable button
+            loginBtn.disabled = true;
+            loginBtn.textContent = '⏳ Logging in...';
+            
+            try {
+                // Verify user credentials
+                const user = await authenticateUser(email, password);
+                
+                if (user) {
+                    // Login successful
+                    showStatus('✅ Login successful! Redirecting...', 'success');
+                    
+                    // Save login state
+                    saveLoginState(user, rememberMe);
+                    
+                    // Redirect to dashboard after 2 seconds
+                        setTimeout(() => {
+                        window.location.href = 'dashboard-en.html';
+                    }, 2000);
+                        
+                    } else {
+                    showStatus('❌ Invalid email or password', 'error');
+                }
+                
+            } catch (error) {
+                showStatus(`❌ Login failed: ${error.message}`, 'error');
+            }
+            
+            // Restore button
+            loginBtn.disabled = false;
+            loginBtn.textContent = '🔐 Login';
+        }
+
+        // Verify user credentials
+        async function authenticateUser(email, password) {
+            // Get user data from local storage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Find matching user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Update last login time
+                user.lastLogin = new Date().toISOString();
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                    return user;
+                }
+                
+            return null;
+        }
+
+        // Save login state
+        function saveLoginState(user, rememberMe) {
+            const loginState = {
+                userId: user.id,
+                email: user.email,
+                loginTime: new Date().toISOString(),
+                rememberMe: rememberMe
+            };
+            
+            if (rememberMe) {
+                // Remember login info for 7 days
+                localStorage.setItem('loginState', JSON.stringify(loginState));
+            } else {
+                // Temporary login, clear when browser closes
+                sessionStorage.setItem('loginState', JSON.stringify(loginState));
+            }
+            
+            console.log('Login state saved:', loginState);
+        }
+
+        // Load remembered login info
+        function loadRememberedLogin() {
+            try {
+                const loginState = localStorage.getItem('loginState');
+                if (loginState) {
+                    const parsedState = JSON.parse(loginState);
+                    
+                    // Check if expired (7 days)
+                    const loginTime = new Date(parsedState.loginTime);
+                    const now = new Date();
+                    const daysDiff = (now - loginTime) / (1000 * 60 * 60 * 24);
+                    
+                    if (daysDiff < 7) {
+                        document.getElementById('email').value = parsedState.email;
+                        document.getElementById('rememberMe').checked = true;
+                    } else {
+                        // Clear expired login state
+                        localStorage.removeItem('loginState');
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load login state:', error);
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type} show`;
+            
+            // Auto hide success and warning messages after 3 seconds
+            if (type === 'success' || type === 'warning') {
+                setTimeout(() => {
+                    statusDiv.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Keyboard event listener
+        document.addEventListener('keydown', function(e) {
+            // Enter key submit
+            if (e.key === 'Enter') {
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>

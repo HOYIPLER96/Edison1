@@ -1,0 +1,39 @@
+{
+  "name": "debt-collection-system",
+  "version": "1.0.0",
+  "description": "Smart Collection System - Email verification and debt collection platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'No build step required'",
+    "vercel-build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "resend": "^2.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "debt-collection",
+    "email-verification",
+    "resend",
+    "api",
+    "nodejs",
+    "vercel"
+  ],
+  "author": "Smart Collection System",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/debt-collection-system.git"
+  }
+}

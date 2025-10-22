@@ -1,0 +1,31 @@
+{
+  "name": "debt-collection-system",
+  "version": "1.0.0",
+  "description": "Smart Collection System - Email verification and debt collection platform",
+  "main": "server-simple.js",
+  "scripts": {
+    "start": "node server-simple.js",
+    "dev": "nodemon server-simple.js",
+    "build": "echo 'No build step required'",
+    "vercel-build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "debt-collection",
+    "email-verification",
+    "api",
+    "nodejs"
+  ],
+  "author": "Smart Collection System",
+  "license": "MIT"
+}
